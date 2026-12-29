@@ -23,6 +23,7 @@
 - **科学上网**：集成 HomeProxy（mihomo 内核），支持订阅转换与规则分流，开箱即用。
 - **FullCone NAT**：支持 FullCone NAT，游戏与 P2P 体验更顺畅。
 - **穿透与组网**：内置 Lucky 反向代理与 Tailscale 零信任异地组网。
+- **跨厂商 Mesh**：25.12 闭源驱动版（含 110m）内置 [ZMesh](https://github.com/fxfall/zmesh) 控制端与 LuCI 管理界面；服务默认关闭，需在 LuCI 配置并启用。闭源驱动版的本机 Wi-Fi 仍在 LuCI → MTK WiFi 中配置。
 - **定制外观**：默认采用 `Vantage` 主题（`Bootstrap` 兜底），后台支持原生中文。
 - **深度精简**：剔除了 Docker、虚拟机、NAS 存储类应用（Samba、qbittorrent）以及冗余的 VPN 和代理工具。
 - **定时检查更新**：内置 Update Checker 定时任务，每 18 小时自动比对官方源码，检测到更新后自动触发流水线编译（闭源驱动版除外，需手动触发）。
@@ -88,7 +89,7 @@
 
 ### 添加或删除软件包
 
-请编辑仓库根目录下的 `ax6000.config` 文件（闭源驱动版改 `ax6000-closed.config`，110m 大分区版改 `ax6000-closed-110m.config`）。这里包含了所有的编译参数，你可以通过取消注释（去掉 `#`）来恢复被屏蔽的组件，或者直接添加你需要的 `CONFIG_PACKAGE_` 规则。
+请编辑仓库根目录下的 `ax6000.config` 文件（闭源驱动版改 `ax6000-closed.config`，110m 大分区版改 `ax6000-closed-110m.config`）。这里包含了所有的编译参数，你可以通过取消注释（去掉 `#`）来恢复被屏蔽的组件，或者直接添加你需要的 `CONFIG_PACKAGE_` 规则。闭源驱动版（含 110m）已默认集成 ZMesh；服务启用后，本机 Wi-Fi 仍须通过 MTK WiFi 管理。
 
 ## 🚀 手动触发编译
 
