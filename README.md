@@ -23,7 +23,7 @@
 - **科学上网**：集成 HomeProxy（mihomo 内核），支持订阅转换与规则分流，开箱即用。
 - **FullCone NAT**：支持 FullCone NAT，游戏与 P2P 体验更顺畅。
 - **穿透与组网**：内置 Lucky 反向代理与 Tailscale 零信任异地组网。
-- **跨厂商 Mesh**：25.12 闭源驱动版（含 110m）内置 [ZMesh](https://github.com/fxfall/zmesh) 控制端与 LuCI 管理界面；服务默认关闭，需在 LuCI 配置并启用。闭源驱动版的本机 Wi-Fi 仍在 LuCI → MTK WiFi 中配置。
+- **跨厂商 Mesh**：25.12 闭源驱动版（含 110m）从 [ZWRT](https://github.com/fxfall/ZWRT) 获取 ZMesh 控制端、LuCI 管理界面及 zmesh-agent。新安装的控制端默认关闭；agent 默认关闭，需设置 `zmesh.global.agent_disabled=0` 并重启 agent 才会启动，默认使用 qwrt 后端。闭源驱动的兼容性尚需实机验证，本机 Wi-Fi 仍在 LuCI → MTK WiFi 中配置。
 - **定制外观**：默认采用 `Vantage` 主题（`Bootstrap` 兜底），后台支持原生中文。
 - **深度精简**：剔除了 Docker、虚拟机、NAS 存储类应用（Samba、qbittorrent）以及冗余的 VPN 和代理工具。
 - **定时检查更新**：内置 Update Checker 定时任务，每 18 小时自动比对官方源码，检测到更新后自动触发流水线编译（闭源驱动版除外，需手动触发）。

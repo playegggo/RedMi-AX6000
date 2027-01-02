@@ -32,8 +32,27 @@ fi
 echo 'src-git tailscale_community https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community' >> feeds.conf.default
 # 添加 Vantage 主题 + 仪表盘源码仓库（官方推荐 src-git feed 方式）
 echo 'src-git vantage https://github.com/anothaDev/luci-theme-vantage.git' >> feeds.conf.default
-# 添加 ZMesh 跨厂商 Mesh 控制端与 LuCI 管理界面
-echo 'src-git zmesh https://github.com/fxfall/zmesh.git' >> feeds.conf.default
+# 从 ZWRT 获取 ZMesh 控制端与受控端，避免重复引入独立 feed
+ZWRT_SRC=$(mktemp -d) || exit 1
+trap 'rm -rf "$ZWRT_SRC"' EXIT
+git clone --depth 1 --filter=blob:none --sparse --branch master \
+  https://github.com/fxfall/ZWRT.git "$ZWRT_SRC" || exit 1
+git -C "$ZWRT_SRC" sparse-checkout set \
+  package/fxfall/zmesh package/fxfall/zmesh-agent || exit 1
+mkdir -p package/fxfall || exit 1
+cp -a "$ZWRT_SRC/package/fxfall/zmesh" package/fxfall/ || exit 1
+cp -a "$ZWRT_SRC/package/fxfall/zmesh-agent" package/fxfall/ || exit 1
+
+# 保持新安装默认关闭；agent 在闭源 MTK 驱动上使用 qwrt 后端。
+ZMESH_CONFIG=package/fxfall/zmesh/zmesh/files/zmesh.config
+ZMESH_AGENT_INIT=package/fxfall/zmesh-agent/zmesh-agent/files/zmesh-agent.init
+grep -qF "	option enabled '1'" "$ZMESH_CONFIG" || exit 1
+grep -qF '[ -n "$agent_disabled" ] || agent_disabled=$(uci -q get zte_mesh.global.agent_disabled 2>/dev/null)' "$ZMESH_AGENT_INIT" || exit 1
+grep -qF '[ -n "$backend" ] || backend="zwrt"' "$ZMESH_AGENT_INIT" || exit 1
+sed -i "s/option enabled '1'/option enabled '0'/" "$ZMESH_CONFIG" || exit 1
+sed -i '/agent_disabled=$(uci -q get zte_mesh.global.agent_disabled/a\
+	[ -n "$agent_disabled" ] || agent_disabled=1' "$ZMESH_AGENT_INIT" || exit 1
+sed -i 's/backend="zwrt"/backend="qwrt"/' "$ZMESH_AGENT_INIT" || exit 1
 # 给权限
 chmod -R 755 ./package/luci-app-lucky/*
 
