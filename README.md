@@ -24,6 +24,7 @@
 - **SmartDNS 分流**：内置 SmartDNS（48.4）+ luci-app-smartdns，dnsmasq 只管 DHCP 与本地域名，DNS 分流交给 SmartDNS：国内域名走阿里/DNSPod 直连，国外域名走 sing-box 代理出口解析，代理挂了国外解析直接失败不泄露（详见下文「SmartDNS DNS 分流」一节）。
 - **FullCone NAT**：支持 FullCone NAT，游戏与 P2P 体验更顺畅。
 - **穿透与组网**：内置 Lucky 反向代理与 Tailscale 零信任异地组网。
+- **跨厂商 Mesh**：开源版固件内置 [ZMesh](https://github.com/fxfall/zmesh) 控制端与 LuCI 管理界面，支持跨厂商 Mesh 纳管及 802.11k/v/r 漫游；服务默认关闭，刷机后可在 LuCI → ZMesh 中配置并启用。
 - **定制外观**：默认采用 `Vantage` 主题（`Bootstrap` 兜底），后台支持原生中文。
 - **深度精简**：剔除了 Docker、虚拟机、NAS 存储类应用（Samba、qbittorrent）以及冗余的 VPN 和代理工具。
 - **定时检查更新**：内置 Update Checker 定时任务，每 18 小时自动比对官方源码，检测到更新后自动触发流水线编译（闭源驱动版除外，需手动触发）。
@@ -158,7 +159,7 @@ uci commit dhcp
 
 ### 添加或删除软件包
 
-请编辑仓库根目录下的 `ax6000.config` 文件（闭源驱动版改 `ax6000-closed.config`，110m 大分区版改 `ax6000-closed-110m.config`）。这里包含了所有的编译参数，你可以通过取消注释（去掉 `#`）来恢复被屏蔽的组件，或者直接添加你需要的 `CONFIG_PACKAGE_` 规则。
+请编辑仓库根目录下的 `ax6000.config` 文件（闭源驱动版改 `ax6000-closed.config`，110m 大分区版改 `ax6000-closed-110m.config`）。这里包含了所有的编译参数，你可以通过取消注释（去掉 `#`）来恢复被屏蔽的组件，或者直接添加你需要的 `CONFIG_PACKAGE_` 规则。开源版已默认集成 ZMesh；其服务首次启动前需在 LuCI 中完成配置并启用。
 
 ## 🚀 手动触发编译
 
