@@ -1,6 +1,18 @@
 #!/bin/bash
 # diy-part1.sh: OpenWrt DIY script part 1 (Before Update feeds)
 
+# 从 ZWRT 获取 ZMesh 控制端与受控端软件包
+ZWRT_SRC=$(mktemp -d) || exit 1
+trap 'rm -rf "$ZWRT_SRC"' EXIT
+git clone --depth 1 --filter=blob:none --sparse --branch master \
+  https://github.com/fxfall/ZWRT.git "$ZWRT_SRC" || exit 1
+git -C "$ZWRT_SRC" sparse-checkout set \
+  package/fxfall/zmesh package/fxfall/zmesh-agent || exit 1
+mkdir -p package/fxfall || exit 1
+cp -a "$ZWRT_SRC/package/fxfall/zmesh" package/fxfall/ || exit 1
+cp -a "$ZWRT_SRC/package/fxfall/zmesh-agent" package/fxfall/ || exit 1
+echo "已从 fxfall/ZWRT 获取 zmesh 与 zmesh-agent 软件包。"
+
 # 仅添加 Lucky 源码（HomeProxy官方源自带，切勿在此重复添加）
 git clone https://github.com/gdy666/luci-app-lucky.git package/luci-app-lucky
 # Lucky：动态取最新版（GitHub release 停在 3.5.0，新版只在作者镜像站）
