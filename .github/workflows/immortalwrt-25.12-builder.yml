@@ -71,6 +71,11 @@ jobs:
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
         chmod +x $DIY_P2_SH
         cd openwrt
+        cat >> .config <<'EOF'
+        CONFIG_PACKAGE_zmeshd=y
+        CONFIG_PACKAGE_luci-app-zmesh=y
+        CONFIG_PACKAGE_zmesh-agent=y
+        EOF
         $GITHUB_WORKSPACE/$DIY_P2_SH
 
     - name: Download package
